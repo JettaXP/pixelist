@@ -253,17 +253,27 @@ object TelegramMusicClient {
                 is TdApi.AuthorizationStateWaitPhoneNumber,
                 is TdApi.AuthorizationStateWaitOtherDeviceConfirmation,
                 is TdApi.AuthorizationStateWaitRegistration,
-                -> TelegramAuthState.Connecting
+                -> {
+                    TelegramAuthState.Connecting
+                }
 
-                is TdApi.AuthorizationStateWaitCode -> TelegramAuthState.WaitCode
+                is TdApi.AuthorizationStateWaitCode -> {
+                    TelegramAuthState.WaitCode
+                }
 
-                is TdApi.AuthorizationStateWaitPassword -> TelegramAuthState.WaitPassword
+                is TdApi.AuthorizationStateWaitPassword -> {
+                    TelegramAuthState.WaitPassword
+                }
 
-                is TdApi.AuthorizationStateReady -> TelegramAuthState.Ready
+                is TdApi.AuthorizationStateReady -> {
+                    TelegramAuthState.Ready
+                }
 
                 is TdApi.AuthorizationStateLoggingOut,
                 is TdApi.AuthorizationStateClosing,
-                -> TelegramAuthState.Closing
+                -> {
+                    TelegramAuthState.Closing
+                }
 
                 is TdApi.AuthorizationStateClosed -> {
                     if (offlineRequested) {
@@ -278,7 +288,9 @@ object TelegramMusicClient {
                     }
                 }
 
-                else -> TelegramAuthState.Connecting
+                else -> {
+                    TelegramAuthState.Connecting
+                }
             }
         if (authorizationState is TdApi.AuthorizationStateReady) {
             client?.send(TdApi.GetMe())?.whenComplete { user, _ ->
