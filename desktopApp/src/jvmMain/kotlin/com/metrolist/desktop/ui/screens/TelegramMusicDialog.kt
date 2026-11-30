@@ -231,6 +231,19 @@ fun TelegramMusicDialog(
                         )
                     }
 
+                    TelegramAuthState.Offline -> {
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(top = 32.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            Text("Telegram is offline.")
+                            Spacer(Modifier.height(8.dp))
+                            TextButton(onClick = { TelegramMusicClient.setOnline(true) }) {
+                                Text("Go online")
+                            }
+                        }
+                    }
+
                     TelegramAuthState.Ready -> {
                         val currentChat = selectedChat
                         if (currentChat == null) {

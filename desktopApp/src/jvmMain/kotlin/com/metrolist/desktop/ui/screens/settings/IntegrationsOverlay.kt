@@ -27,6 +27,8 @@ import com.metrolist.desktop.state.app.UiState
 import com.metrolist.desktop.state.playback.DiscordRpcState
 import com.metrolist.desktop.state.playback.ListenTogetherState
 import com.metrolist.desktop.state.playback.PlayerState
+import com.metrolist.desktop.telegram.TelegramAuthState
+import com.metrolist.desktop.telegram.TelegramMusicClient
 import com.metrolist.desktop.ui.screens.DiscordLoginDialog
 import com.metrolist.shared.discord.openDiscordUrl
 import com.metrolist.shared.settings.Settings
@@ -40,6 +42,9 @@ import com.metrolist.shared.ui.settings.SharedIntegrationsScreen
 @Composable
 fun IntegrationsOverlay(colorScheme: ColorScheme) {
     val discordLogin = DesktopDiscordLogin.flow
+    val telegramAuthState by TelegramMusicClient.authState.collectAsState()
+    val telegramSession by TelegramMusicClient.sessionInfo.collectAsState()
+    val telegramOnline by TelegramMusicClient.onlineMode.collectAsState()
     val playbackSpeed by PlayerState.player.playbackSpeed.collectAsState()
     val playbackDuration by PlayerState.playbackDuration.collectAsState()
     val close = {
@@ -92,6 +97,23 @@ fun IntegrationsOverlay(colorScheme: ColorScheme) {
                         listenTogetherManager = ListenTogetherState.listenTogetherManager,
                         onOpenUrl = { openDiscordUrl(it, null) },
                         onCopyText = { _, text -> AppState.copyToClipboard(text) },
+                        telegram =
+                            TelegramIntegrationHost(
+                                loggedIn =
+                                    telegramAuthState is TelegramAuthState.Ready ||
+                                        telegramAuthState is TelegramAuthState.Offline,
+                                accountName = telegramSession?.name ?: "Telegram",
+                                sessionDetails =
+                                    listOfNotNull(
+                                        telegramSession?.username?.let { handle -> "@$handle" },
+                                        telegramSession?.phoneNumber.takeIf { it.isNotBlank() },
+                                    ).joinToString(" · ").ifBlank { null },
+                                online = telegramOnline && telegramAuthState !is TelegramAuthState.Offline,
+                                onLogin = { UiState.showTelegramMusic = true },
+                                onOpenMusic = { UiState.showTelegramMusic = true },
+                                onSetOnline = { TelegramMusicClient.setOnline(it) },
+                                onLogout = { TelegramMusicClient.logout() },
+                            ),
                     ),
             )
         }

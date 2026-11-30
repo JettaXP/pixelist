@@ -5,6 +5,12 @@
 
 package com.metrolist.desktop.telegram
 
+data class TelegramSessionInfo(
+    val name: String,
+    val username: String?,
+    val phoneNumber: String,
+)
+
 data class TelegramChatInfo(
     val id: Long,
     val title: String,
@@ -31,6 +37,8 @@ sealed interface TelegramAuthState {
     data object WaitPassword : TelegramAuthState
 
     data object Ready : TelegramAuthState
+
+    data object Offline : TelegramAuthState
 
     data object Closing : TelegramAuthState
 

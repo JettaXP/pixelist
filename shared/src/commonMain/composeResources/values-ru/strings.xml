@@ -2695,4 +2695,17 @@
     <string name="lastfm_session_expired">Войти в Last.fm снова</string>
     <string name="lastfm_session_expired_description">Текущий сеанс Last.fm больше не действителен. Прослушивания сохраняются и будут отправлены после входа.</string>
     <string name="matugen_colors">Цвета Matugen</string>
+
+    <!-- Telegram integration -->
+    <string name="telegram_overview">Аккаунт Telegram и музыка из чатов</string>
+    <string name="telegram_login_description">Войдите через Telegram, чтобы слушать музыку и голосовые из ваших чатов.</string>
+    <string name="telegram_session">Сессия Telegram</string>
+    <string name="telegram_status_online">Онлайн</string>
+    <string name="telegram_status_offline">Офлайн</string>
+    <string name="telegram_online_mode">Режим онлайн</string>
+    <string name="telegram_online_mode_description">Держать клиент Telegram подключённым. Выключите, чтобы отключиться, оставаясь в системе.</string>
+    <string name="telegram_open_music">Открыть музыку из Telegram</string>
+    <string name="telegram_open_music_description">Смотреть чаты и играть аудио из Telegram.</string>
+    <string name="telegram_logout">Выйти из Telegram</string>
+    <string name="telegram_logout_confirmation">Выйти из Telegram? Для использования музыки из чатов потребуется войти снова.</string>
 </resources>

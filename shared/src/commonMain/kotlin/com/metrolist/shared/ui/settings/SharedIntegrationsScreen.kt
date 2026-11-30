@@ -106,6 +106,18 @@ data class SharedIntegrationsHost(
     val onShareText: ((String) -> Unit)? = null,
     val onMessage: (String) -> Unit = {},
     val carLightsContent: (@Composable (onBack: () -> Unit) -> Unit)? = null,
+    val telegram: TelegramIntegrationHost? = null,
+)
+
+data class TelegramIntegrationHost(
+    val loggedIn: Boolean,
+    val accountName: String,
+    val sessionDetails: String? = null,
+    val online: Boolean = true,
+    val onLogin: () -> Unit,
+    val onOpenMusic: () -> Unit,
+    val onSetOnline: (Boolean) -> Unit,
+    val onLogout: () -> Unit,
 )
 
 data class IntegrationPlaybackState(
@@ -712,6 +724,59 @@ private fun buildIntegrationsRegistry(
                 checked = settings.listenBrainzUseNowPlaying,
                 enabled = settings.listenBrainzEnabled && listenBrainzAccount != null,
             ) { settings.listenBrainzUseNowPlaying = it }
+        }
+    }
+
+    host.telegram?.let { telegram ->
+        builder.page(
+            id = SettingsPageId.TELEGRAM,
+            title = stringResource(Res.string.brand_telegram),
+            subtitle =
+                settingsPageSubtitle(
+                    stringResource(Res.string.telegram_overview),
+                    integrationStatus(telegram.loggedIn, telegram.accountName, requiresAccount = true),
+                ),
+            icon = MetrolistIconsBrand.Telegram,
+            tone = SettingsTone.CYAN,
+        ) {
+            group("telegramAccount", stringResource(Res.string.account)) {
+                if (!telegram.loggedIn) {
+                    action(
+                        id = "telegramLogin",
+                        title = stringResource(Res.string.action_login),
+                        description = stringResource(Res.string.telegram_login_description),
+                    ) { telegram.onLogin() }
+                } else {
+                    action(
+                        id = "telegramSession",
+                        title = telegram.accountName,
+                        description = telegram.sessionDetails,
+                        valueLabel =
+                            if (telegram.online) {
+                                stringResource(Res.string.telegram_status_online)
+                            } else {
+                                stringResource(Res.string.telegram_status_offline)
+                            },
+                        enabled = false,
+                    ) {}
+                    switch(
+                        id = "telegramOnlineMode",
+                        title = stringResource(Res.string.telegram_online_mode),
+                        description = stringResource(Res.string.telegram_online_mode_description),
+                        checked = telegram.online,
+                    ) { telegram.onSetOnline(it) }
+                    action(
+                        id = "telegramOpenMusic",
+                        title = stringResource(Res.string.telegram_open_music),
+                        description = stringResource(Res.string.telegram_open_music_description),
+                    ) { telegram.onOpenMusic() }
+                    action(
+                        id = "telegramLogout",
+                        title = stringResource(Res.string.telegram_logout),
+                        confirmationMessage = stringResource(Res.string.telegram_logout_confirmation),
+                    ) { telegram.onLogout() }
+                }
+            }
         }
     }
 
