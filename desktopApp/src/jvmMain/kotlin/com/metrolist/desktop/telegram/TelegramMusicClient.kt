@@ -297,8 +297,11 @@ object TelegramMusicClient {
                 if (user is TdApi.User) {
                     _sessionInfo.value =
                         TelegramSessionInfo(
-                            name = listOfNotNull(user.firstName, user.lastName).filter { it.isNotBlank() }.joinToString(" "),
-                            username = user.username,
+                            name =
+                                listOfNotNull(user.firstName, user.lastName)
+                                    .filter { it.isNotBlank() }
+                                    .joinToString(" "),
+                            username = null,
                             phoneNumber = user.phoneNumber,
                         )
                 }

@@ -38,6 +38,7 @@ import com.metrolist.shared.ui.settings.IntegrationPlaybackState
 import com.metrolist.shared.ui.settings.SettingsPlatform
 import com.metrolist.shared.ui.settings.SharedIntegrationsHost
 import com.metrolist.shared.ui.settings.SharedIntegrationsScreen
+import com.metrolist.shared.ui.settings.TelegramIntegrationHost
 
 @Composable
 fun IntegrationsOverlay(colorScheme: ColorScheme) {
@@ -103,11 +104,7 @@ fun IntegrationsOverlay(colorScheme: ColorScheme) {
                                     telegramAuthState is TelegramAuthState.Ready ||
                                         telegramAuthState is TelegramAuthState.Offline,
                                 accountName = telegramSession?.name ?: "Telegram",
-                                sessionDetails =
-                                    listOfNotNull(
-                                        telegramSession?.username?.let { handle -> "@$handle" },
-                                        telegramSession?.phoneNumber.takeIf { it.isNotBlank() },
-                                    ).joinToString(" · ").ifBlank { null },
+                                sessionDetails = telegramSession?.phoneNumber?.takeIf { it.isNotBlank() },
                                 online = telegramOnline && telegramAuthState !is TelegramAuthState.Offline,
                                 onLogin = { UiState.showTelegramMusic = true },
                                 onOpenMusic = { UiState.showTelegramMusic = true },
