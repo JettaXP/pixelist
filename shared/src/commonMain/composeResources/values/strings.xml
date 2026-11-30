@@ -5742,7 +5742,6 @@
     <string name="car_lights_send_now_description">Push the current theme colors to the lights</string>
 
     <!-- Telegram integration -->
-    <string name="brand_telegram" translatable="false">Telegram</string>
     <string name="telegram_overview">Telegram account and chat music</string>
     <string name="telegram_login_description">Log in with your Telegram account to play music and voice notes from your chats.</string>
     <string name="telegram_session">Telegram session</string>
